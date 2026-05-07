@@ -8,7 +8,9 @@ export class User {
     @Column()
     nombre!: string;
 
-    @Column()
+    @Column({unique: true})
     email!: string;
     
+    @Column()
+    password!: string;
 }

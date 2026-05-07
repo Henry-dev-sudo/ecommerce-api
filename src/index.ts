@@ -1,18 +1,16 @@
-import express from "express"
-import { AppDataSource } from "./database/db"
-import userRoutes from "./routes/user.route"
-
+import express, {Request, Response} from "express"
+import 'reflect-metadata'
+import { Database } from "./database/db"
 const app = express()
-app.use(express.json())
 
-AppDataSource.initialize()
-  .then(() => {
-    console.log("DB conectada")
+function main():void {
+  const db: Database = Database.getDataBaseInstance();
+  db.init();
+}
 
-    app.use(userRoutes)
+app.get('/', (req: Request, res: Response): Response<any, Record<string, any>> => res.send('Hello World!'))
 
-    app.listen(3000, () => {
-      console.log("Servidor corriendo en http://localhost:3000")
-    })
-  })
-  .catch((error: any) => console.log(error))
+app.listen(3000, () => {
+  console.log('Servidor iniciado en el puerto 3000');
+  main();
+})

@@ -1,8 +1,8 @@
-import { AppDataSource } from "../database/db";
+import { Database } from "../database/db";
 import { User } from "../entities/user.entity";
 
 export class UserService {
-    private repo = AppDataSource.getRepository(User);
+    private repo = Database.getDataBaseInstance().getDataSource().getRepository(User);
 
     async getAll(){
         return await this.repo.find();
