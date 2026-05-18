@@ -1,16 +1,35 @@
-import express, {Request, Response} from "express"
-import 'reflect-metadata'
-import { Database } from "./database/db"
-const app = express()
+import 'dotenv/config';
+import express, { Request, Response } from "express";
+import 'reflect-metadata';
 
-function main():void {
+import { Database } from "./database/db";
+import userRouter from "./routes/user.route";
+
+const app = express();
+
+// Middleware para recibir JSON
+app.use(express.json());
+
+// Rutas de usuarios
+app.use("/api", userRouter);
+
+async function main(): Promise<void> {
+
   const db: Database = Database.getDataBaseInstance();
-  db.init();
+
+  await db.init();
 }
 
-app.get('/', (req: Request, res: Response): Response<any, Record<string, any>> => res.send('Hello World!'))
+// Ruta principal
+app.get(
+  '/',
+  (req: Request, res: Response): Response =>
+    res.send('Hello World!')
+);
 
-app.listen(3000, () => {
+app.listen(3000, async () => {
+
   console.log('Servidor iniciado en el puerto 3000');
-  main();
-})
+
+  await main();
+});

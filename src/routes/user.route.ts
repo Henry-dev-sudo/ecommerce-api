@@ -1,13 +1,30 @@
-import { Router } from "express"
-import { UserController } from "../controllers/user.controller"
+import { Router, Request, Response } from "express";
 
-const router = Router()
-const controller = new UserController()
+import { UserController } from "../controllers/user.controller";
+import { UserService } from "../services/user.service";
 
-router.get("/user", controller.getUsers)
-router.get("/user/profile/:id", controller.getProfile)
-router.post("/user", controller.createUser)
-router.put("/user/:id", controller.updateUser)
-router.delete("/user/:id", controller.deleteUser)
+const userRouter = Router();
 
-export default router
+const userService = new UserService();
+
+const userController = new UserController(userService);
+
+userRouter.get(
+    "/users",
+    (req: Request, res: Response) =>
+        userController.getAllUsers(req, res)
+);
+
+userRouter.post(
+    "/users",
+    (req: Request, res: Response) =>
+        userController.createUser(req, res)
+);
+
+userRouter.get(
+    "/users/:id",
+    (req: Request, res: Response) =>
+        userController.getUserById(req, res)
+);
+
+export default userRouter;
