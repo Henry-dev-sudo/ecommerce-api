@@ -1,12 +1,12 @@
-import {DataSource } from 'typeorm';
-import {User} from '../entities/user.entity';
+import { DataSource } from "typeorm";
+import { User } from "../entities/user.entity";
+import { Category } from "../entities/category.entity";
 
-const host = process.env.DB_HOST || 'localhost';
-const port: number = Number (process.env.DB_PORT) || 5432;
-const username: string = process.env.DB_USERNAME || 'postgres';
-const password: string = process.env.DB_PASSWORD || 'postgres';
-const database: string = process.env.DATABASE || 'db_ecommerce';
-
+const host = process.env.DB_HOST || "localhost";
+const port: number = Number(process.env.DB_PORT) || 5432;
+const username: string = process.env.DB_USERNAME || "postgres";
+const password: string = process.env.DB_PASSWORD || "postgres";
+const database: string = process.env.DATABASE || "db_ecommerce";
 
 export class Database {
     private static instance: Database;
@@ -24,22 +24,22 @@ export class Database {
         this.password = password;
         this.database = database;
         this.typeormDataSource = new DataSource({
-            type: 'postgres',
+            type: "postgres",
             host: this.host,
             port: this.port,
             username: this.username,
             password: this.password,
             database: this.database,
-            entities: [User],
-            synchronize: true
+            entities: [User, Category],
+            synchronize: true,
         });
     }
 
     public static getDataBaseInstance(): Database {
-      if (!Database.instance) {
-        Database.instance = new Database(host, port, username, password, database);
-      }
-      return Database.instance;
+        if (!Database.instance) {
+            Database.instance = new Database(host, port, username, password, database);
+        }
+        return Database.instance;
     }
 
     public getDataSource(): DataSource {
@@ -47,13 +47,13 @@ export class Database {
     }
 
     public async init(): Promise<void> {
-      try { 
-        await this.typeormDataSource.initialize();
-        await this.typeormDataSource.query('SELECT 1');
-        console.log('Base de datos conectada exitosamente');
-      } catch (error) {
-        console.error('Error al conectar con la base de datos:', error);
-        process.exit(1);
-      }
-  }  
+        try {
+            await this.typeormDataSource.initialize();
+            await this.typeormDataSource.query("SELECT 1");
+            console.log("Base de datos conectada exitosamente");
+        } catch (error) {
+            console.error("Error al conectar con la base de datos:", error);
+            process.exit(1);
+        }
+    }
 }

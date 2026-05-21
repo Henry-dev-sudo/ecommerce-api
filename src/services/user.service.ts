@@ -1,6 +1,6 @@
 import { User } from "../entities/user.entity";
 import { Database } from "../database/db";
-import { IUser } from "../interfaces/user.interface";
+import { IUser } from "../interfaces/user.interfaces";
 
 export class UserService {
 
@@ -15,31 +15,41 @@ export class UserService {
     }
 
     async getUserById(id: string) {
-
         const user = await this.userRepository.findOneBy({ id });
 
         if (user !== null) {
-
             return {
                 id: user.id,
                 nombre: user.nombre,
-                email: user.email
+                email: user.email,
             };
-
         } else {
-
             return null;
         }
     }
 
     createUser(user: IUser) {
-
         const newUser = new User();
-
         newUser.nombre = user.nombre!;
         newUser.email = user.email!;
         newUser.password = user.password!;
-
         return this.userRepository.save(newUser);
+    }
+
+    async updateUser(id: string, data: Partial<IUser>) {
+        const user = await this.userRepository.findOneBy({ id });
+
+        if (!user) throw new Error("Usuario no encontrado");
+
+        Object.assign(user, data);
+        return this.userRepository.save(user);
+    }
+
+    async deleteUser(id: string) {
+        const user = await this.userRepository.findOneBy({ id });
+
+        if (!user) throw new Error("Usuario no encontrado");
+
+        await this.userRepository.remove(user);
     }
 }
